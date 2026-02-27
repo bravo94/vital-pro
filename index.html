@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vital — Health Intelligence OS</title>
+  <meta name="description"
+    content="AI-powered preventive health intelligence platform tracking nutrition, sleep, fitness, and disease risk.">
+  <link rel="stylesheet" href="styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ══════════ AUTH: LOGIN ══════════ -->
+  <div id="auth-login" class="auth-screen">
+    <div class="auth-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-brand">✦ Vital</div>
+      <p class="auth-subtitle">Health Intelligence OS</p>
+      <div class="auth-form">
+        <label class="field-label">Email</label>
+        <input type="email" id="login-email" class="field-input" placeholder="alex@example.com">
+        <label class="field-label">Password</label>
+        <input type="password" id="login-pass" class="field-input" placeholder="••••••••">
+        <button class="btn-primary" onclick="doLogin()">Sign In</button>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="btn-outline" onclick="doLogin()">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
+              fill="#4285F4" />
+            <path
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              fill="#34A853" />
+            <path
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+              fill="#FBBC05" />
+            <path
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+              fill="#EA4335" />
+          </svg>
+          Continue with Google
+        </button>
+        <p class="auth-link">Don't have an account? <a onclick="showAuth('signup')">Sign up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ AUTH: SIGNUP ══════════ -->
+  <div id="auth-signup" class="auth-screen" style="display:none">
+    <div class="auth-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="auth-card signup-card">
+      <div class="auth-brand">✦ Vital</div>
+      <p class="auth-subtitle">Create your account</p>
+      <div class="step-progress">
+        <div class="step-bar">
+          <div class="step-fill" id="stepFill"></div>
+        </div>
+        <div class="step-labels">
+          <span class="step-label active" id="sl1">Personal</span>
+          <span class="step-label" id="sl2">Body</span>
+          <span class="step-label" id="sl3">History</span>
+          <span class="step-label" id="sl4">Lifestyle</span>
+        </div>
+      </div>
+      <!-- Step 1 -->
+      <div class="signup-step active" id="step1">
+        <label class="field-label">Full Name</label>
+        <input type="text" class="field-input" placeholder="Alex Morgan" id="su-name">
+        <label class="field-label">Email</label>
+        <input type="email" class="field-input" placeholder="alex@example.com" id="su-email">
+        <label class="field-label">Password</label>
+        <input type="password" class="field-input" placeholder="Create a password" id="su-pass">
+        <div class="field-row">
+          <div><label class="field-label">Age</label><input type="number" class="field-input" placeholder="28"
+              id="su-age"></div>
+          <div><label class="field-label">Gender</label>
+            <select class="field-input" id="su-gender">
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="nextStep(2)">Continue →</button>
+      </div>
+      <!-- Step 2 -->
+      <div class="signup-step" id="step2">
+        <div class="field-row">
+          <div><label class="field-label">Height (cm)</label><input type="number" class="field-input" placeholder="175"
+              id="su-height" oninput="calcBMI()"></div>
+          <div><label class="field-label">Weight (kg)</label><input type="number" class="field-input" placeholder="72"
+              id="su-weight" oninput="calcBMI()"></div>
+        </div>
+        <div class="bmi-display" id="bmiDisplay">BMI: —</div>
+        <div class="field-row">
+          <div><label class="field-label">Body Fat %</label><input type="number" class="field-input" placeholder="18"
+              id="su-bf"></div>
+          <div><label class="field-label">Muscle Mass %</label><input type="number" class="field-input" placeholder="42"
+              id="su-mm"></div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-outline" onclick="nextStep(1)">← Back</button>
+          <button class="btn-primary" onclick="nextStep(3)">Continue →</button>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="signup-step" id="step3">
+        <label class="field-label">Existing Conditions</label>
+        <div class="chip-group">
+          <button class="chip" onclick="this.classList.toggle('active')">Diabetes</button>
+          <button class="chip" onclick="this.classList.toggle('active')">Hypertension</button>
+          <button class="chip" onclick="this.classList.toggle('active')">Asthma</button>
+          <button class="chip" onclick="this.classList.toggle('active')">Heart Disease</button>
+          <button class="chip" onclick="this.classList.toggle('active')">Thyroid</button>
+          <button class="chip" onclick="this.classList.toggle('active')">None</button>
+        </div>
+        <label class="field-label">Allergies</label>
+        <input type="text" class="field-input" placeholder="e.g. Peanuts, Gluten" id="su-allergies">
+        <label class="field-label">Medications</label>
+        <input type="text" class="field-input" placeholder="e.g. Metformin, Vitamin D" id="su-meds">
+        <div class="step-nav">
+          <button class="btn-outline" onclick="nextStep(2)">← Back</button>
+          <button class="btn-primary" onclick="nextStep(4)">Continue →</button>
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div class="signup-step" id="step4">
+        <label class="field-label">Activity Level</label>
+        <div class="chip-group">
+          <button class="chip" onclick="selectChipGroup(this)">Sedentary</button>
+          <button class="chip" onclick="selectChipGroup(this)">Light</button>
+          <button class="chip active" onclick="selectChipGroup(this)">Moderate</button>
+          <button class="chip" onclick="selectChipGroup(this)">Active</button>
+          <button class="chip" onclick="selectChipGroup(this)">Athlete</button>
+        </div>
+        <label class="field-label">Diet Preference</label>
+        <div class="chip-group">
+          <button class="chip active" onclick="selectChipGroup(this)">Regular</button>
+          <button class="chip" onclick="selectChipGroup(this)">Vegetarian</button>
+          <button class="chip" onclick="selectChipGroup(this)">Vegan</button>
+          <button class="chip" onclick="selectChipGroup(this)">Keto</button>
+        </div>
+        <label class="field-label">Smartwatch</label>
+        <div class="watch-grid">
+          <div class="watch-card" onclick="selectWatch(this)">⌚<span>Apple Watch</span></div>
+          <div class="watch-card" onclick="selectWatch(this)">⌚<span>Samsung</span></div>
+          <div class="watch-card" onclick="selectWatch(this)">⌚<span>Fitbit</span></div>
+          <div class="watch-card" onclick="selectWatch(this)">⌚<span>Garmin</span></div>
+          <div class="watch-card" onclick="selectWatch(this)">⌚<span>Whoop</span></div>
+          <div class="watch-card" onclick="selectWatch(this)">💍<span>Oura</span></div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-outline" onclick="nextStep(3)">← Back</button>
+          <button class="btn-primary" onclick="doLogin()">Create Account ✦</button>
+        </div>
+      </div>
+      <p class="auth-link">Already have an account? <a onclick="showAuth('login')">Sign in</a></p>
+    </div>
+  </div>
+
+  <!-- ══════════ MAIN APP SHELL ══════════ -->
+  <div id="app-shell" class="app-container" style="display:none">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-icon">✦</span> Vital</div>
+      <div class="nav-menu">
+        <button class="nav-btn active" onclick="showPage('dashboard',this)" id="nav-dashboard"><span>⊞</span>
+          Dashboard</button>
+        <button class="nav-btn" onclick="showPage('body',this)" id="nav-body"><span>🧬</span> Body Model</button>
+        <button class="nav-btn" onclick="showPage('dailylog',this)" id="nav-dailylog"><span>📝</span> Daily Log</button>
+        <button class="nav-btn" onclick="showPage('aichat',this)" id="nav-aichat"><span>🤖</span> AI Chat</button>
+        <button class="nav-btn" onclick="showPage('scanner',this)" id="nav-scanner"><span>📷</span> Scanner</button>
+        <button class="nav-btn" onclick="showPage('risk',this)" id="nav-risk"><span>⚠</span> Risk</button>
+        <button class="nav-btn" onclick="showPage('sleep',this)" id="nav-sleep"><span>🌙</span> Sleep</button>
+        <button class="nav-btn" onclick="showPage('watch',this)" id="nav-watch"><span>⌚</span> Watch</button>
+        <button class="nav-btn" onclick="showPage('monthly',this)" id="nav-monthly"><span>📊</span> Monthly</button>
+        <button class="nav-btn" onclick="showPage('predict',this)" id="nav-predict"><span>🔮</span> Predict</button>
+        <button class="nav-btn" onclick="showPage('hostel',this)" id="nav-hostel"><span>🎓</span> Hostel</button>
+        <button class="nav-btn" onclick="showPage('profile',this)" id="nav-profile"><span>👤</span> Profile</button>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-mini" onclick="showPage('profile',document.getElementById('nav-profile'))">
+          <div class="user-mini-avatar">A</div>
+          <div class="user-mini-info">
+            <div class="user-mini-name">Alex Morgan</div>
+            <div class="user-mini-status">Pro Plan</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MOBILE HEADER -->
+    <div class="mobile-header" id="mobileHeader">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div class="brand"><span class="brand-icon">✦</span> Vital</div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+
+      <!-- ═══ DASHBOARD ═══ -->
+      <div id="page-dashboard" class="page active">
+        <div class="page-header">
+          <div>
+            <div class="page-title" id="greetingTitle">Good Afternoon, Alex</div>
+            <div class="page-sub">Your AI health assistant has analyzed today's data.</div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <!-- Health Score Ring -->
+          <div class="card card-glow">
+            <div class="card-label"><span class="dot dot-teal"></span> Health Score</div>
+            <div class="score-ring-wrap">
+              <svg class="score-ring" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" class="ring-bg" />
+                <circle cx="60" cy="60" r="52" class="ring-fill" id="scoreRing" />
+              </svg>
+              <div class="score-value" id="scoreValue">0</div>
+            </div>
+            <div class="metric-trend trend-up">↑ 5 pts from last week</div>
+          </div>
+          <!-- Metric Cards -->
+          <div class="card">
+            <div class="card-label"><span class="dot dot-violet"></span> Sleep</div>
+            <div class="metric-value">7h 45m</div>
+            <div class="metric-trend trend-up">↑ 1h 20m deep sleep</div>
+            <div class="mini-bar-wrap">
+              <div class="mini-bar" style="width:85%;background:var(--violet)"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label"><span class="dot dot-blue"></span> Calories</div>
+            <div class="metric-value">1,850</div>
+            <div class="metric-trend trend-up">On target</div>
+            <div class="mini-bar-wrap">
+              <div class="mini-bar" style="width:74%;background:var(--blue)"></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:20px">
+          <div class="card">
+            <div class="card-label"><span class="dot dot-teal"></span> Steps</div>
+            <div class="metric-value">8,432</div>
+            <div class="metric-trend trend-up">↑ 12% from avg</div>
+            <div class="mini-bar-wrap">
+              <div class="mini-bar" style="width:68%;background:var(--teal)"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label"><span class="dot dot-blue"></span> Water</div>
+            <div class="metric-value">2.1 L</div>
+            <div class="metric-trend trend-down">↓ 0.4L below goal</div>
+            <div class="mini-bar-wrap">
+              <div class="mini-bar" style="width:60%;background:var(--blue)"></div>
+            </div>
+          </div>
+          <!-- Macro Donut -->
+          <div class="card">
+            <div class="card-label"><span class="dot dot-violet"></span> Macros</div>
+            <div class="macro-donut-wrap">
+              <canvas id="macroDonut" width="140" height="140"></canvas>
+            </div>
+            <div class="macro-legend">
+              <span><i style="background:#6366f1"></i>Carbs 45%</span>
+              <span><i style="background:#2dd4bf"></i>Protein 30%</span>
+              <span><i style="background:#8b5cf6"></i>Fat 25%</span>
+            </div>
+          </div>
+        </div>
+        <!-- Weekly Chart -->
+        <div class="card" style="margin-top:20px">
+          <div class="card-label">Weekly Health Score</div>
+          <div class="bar-chart" id="weeklyChart"></div>
+        </div>
+      </div>
+
+      <!-- ═══ BODY MODEL ═══ -->
+      <div id="page-body" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">3D Body Analysis</div>
+            <div class="page-sub">AI-powered body composition scan</div>
+          </div>
+          <div class="gender-toggle"><button class="gt active" onclick="setGender('male',this)">♂ Male</button><button
+              class="gt" onclick="setGender('female',this)">♀ Female</button></div>
+        </div>
+        <div class="body-layout">
+          <div class="body-stats-left">
+            <div class="stat-card">
+              <div class="stat-label">BMI</div>
+              <div class="stat-val" id="bmiStat">22.4</div>
+              <div class="stat-tag tag-green">Normal</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Body Fat</div>
+              <div class="stat-val">18%</div>
+              <div class="stat-tag tag-green">Healthy</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Muscle</div>
+              <div class="stat-val">42%</div>
+              <div class="stat-tag tag-blue">Good</div>
+            </div>
+          </div>
+          <div class="body-model-wrap">
+            <div class="scan-line" id="scanLine"></div>
+            <svg id="bodyModelSvg" viewBox="0 0 200 500" class="body-svg">
+              <!-- Human body outline -->
+              <defs>
+                <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#6366f1;stop-opacity:0.8" />
+                  <stop offset="50%" style="stop-color:#2dd4bf;stop-opacity:0.6" />
+                  <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.8" />
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="g" />
+                  <feMerge>
+                    <feMergeNode in="g" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <!-- Head -->
+              <ellipse cx="100" cy="45" rx="28" ry="35" fill="none" stroke="url(#bodyGrad)" stroke-width="1.5"
+                filter="url(#glow)" class="body-part" data-label="Head" />
+              <!-- Neck -->
+              <rect x="90" y="78" width="20" height="18" rx="5" fill="none" stroke="url(#bodyGrad)" stroke-width="1.5"
+                filter="url(#glow)" />
+              <!-- Torso -->
+              <path
+                d="M60 96 Q58 140 62 200 Q70 220 100 225 Q130 220 138 200 Q142 140 140 96 Q130 88 100 86 Q70 88 60 96Z"
+                fill="none" stroke="url(#bodyGrad)" stroke-width="1.5" filter="url(#glow)" class="body-part"
+                data-label="Chest" />
+              <!-- Left Arm -->
+              <path d="M60 98 Q42 120 35 160 Q30 190 38 220" fill="none" stroke="url(#bodyGrad)" stroke-width="1.5"
+                filter="url(#glow)" />
+              <!-- Right Arm -->
+              <path d="M140 98 Q158 120 165 160 Q170 190 162 220" fill="none" stroke="url(#bodyGrad)" stroke-width="1.5"
+                filter="url(#glow)" />
+              <!-- Left Hand -->
+              <ellipse cx="36" cy="228" rx="10" ry="14" fill="none" stroke="url(#bodyGrad)" stroke-width="1.2"
+                filter="url(#glow)" />
+              <!-- Right Hand -->
+              <ellipse cx="164" cy="228" rx="10" ry="14" fill="none" stroke="url(#bodyGrad)" stroke-width="1.2"
+                filter="url(#glow)" />
+              <!-- Pelvis -->
+              <path d="M62 200 Q65 240 80 260 Q90 265 100 265 Q110 265 120 260 Q135 240 138 200" fill="none"
+                stroke="url(#bodyGrad)" stroke-width="1.5" filter="url(#glow)" />
+              <!-- Left Leg -->
+              <path d="M80 260 Q75 320 72 380 Q70 420 72 460" fill="none" stroke="url(#bodyGrad)" stroke-width="1.5"
+                filter="url(#glow)" class="body-part" data-label="Legs" />
+              <!-- Right Leg -->
+              <path d="M120 260 Q125 320 128 380 Q130 420 128 460" fill="none" stroke="url(#bodyGrad)"
+                stroke-width="1.5" filter="url(#glow)" />
+              <!-- Left Foot -->
+              <ellipse cx="72" cy="470" rx="14" ry="8" fill="none" stroke="url(#bodyGrad)" stroke-width="1.2"
+                filter="url(#glow)" />
+              <!-- Right Foot -->
+              <ellipse cx="128" cy="470" rx="14" ry="8" fill="none" stroke="url(#bodyGrad)" stroke-width="1.2"
+                filter="url(#glow)" />
+              <!-- Interactive Labels -->
+              <g class="body-labels">
+                <text x="155" y="45" class="body-label-text">Head</text>
+                <line x1="130" y1="45" x2="150" y2="45" class="body-label-line" />
+                <text x="155" y="150" class="body-label-text">Chest</text>
+                <line x1="142" y1="150" x2="150" y2="150" class="body-label-line" />
+                <text x="155" y="370" class="body-label-text">Legs</text>
+                <line x1="130" y1="370" x2="150" y2="370" class="body-label-line" />
+              </g>
+            </svg>
+          </div>
+          <div class="body-stats-right">
+            <div class="stat-card">
+              <div class="stat-label">Height</div>
+              <div class="stat-val">175 cm</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Weight</div>
+              <div class="stat-val">72 kg</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Hydration</div>
+              <div class="stat-val">68%</div>
+              <div class="stat-tag tag-yellow">Low</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ DAILY LOG ═══ -->
+      <div id="page-dailylog" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Daily Log</div>
+            <div class="page-sub">Track your nutrition, sleep, water, and exercise.</div>
+          </div>
+        </div>
+        <div class="log-tabs">
+          <button class="log-tab active" onclick="showLogTab('food',this)">🍎 Food</button>
+          <button class="log-tab" onclick="showLogTab('sleep',this)">😴 Sleep</button>
+          <button class="log-tab" onclick="showLogTab('water',this)">💧 Water</button>
+          <button class="log-tab" onclick="showLogTab('exercise',this)">💪 Exercise</button>
+        </div>
+        <div class="log-content active" id="log-food">
+          <div class="card">
+            <div class="card-label">Log Food</div>
+            <label class="field-label">Meal</label>
+            <select class="field-input">
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option>Dinner</option>
+              <option>Snack</option>
+            </select>
+            <label class="field-label">Food Item</label><input class="field-input"
+              placeholder="e.g. Grilled chicken salad">
+            <div class="field-row">
+              <div><label class="field-label">Calories</label><input type="number" class="field-input"
+                  placeholder="450"></div>
+              <div><label class="field-label">Protein (g)</label><input type="number" class="field-input"
+                  placeholder="35"></div>
+            </div>
+            <button class="btn-primary" onclick="logEntry('food')">Log Meal ✦</button>
+          </div>
+        </div>
+        <div class="log-content" id="log-sleep">
+          <div class="card">
+            <div class="card-label">Log Sleep</div>
+            <div class="field-row">
+              <div><label class="field-label">Bedtime</label><input type="time" class="field-input" value="22:30"></div>
+              <div><label class="field-label">Wake-up</label><input type="time" class="field-input" value="06:15"></div>
+            </div>
+            <label class="field-label">Sleep Quality</label>
+            <div class="chip-group"><button class="chip" onclick="selectChipGroup(this)">Poor</button><button
+                class="chip" onclick="selectChipGroup(this)">Fair</button><button class="chip active"
+                onclick="selectChipGroup(this)">Good</button><button class="chip"
+                onclick="selectChipGroup(this)">Excellent</button></div>
+            <button class="btn-primary" onclick="logEntry('sleep')">Log Sleep ✦</button>
+          </div>
+        </div>
+        <div class="log-content" id="log-water">
+          <div class="card">
+            <div class="card-label">Log Water</div>
+            <label class="field-label">Amount (ml)</label>
+            <div class="water-btns">
+              <button class="water-btn" onclick="addWater(250)">250 ml</button>
+              <button class="water-btn" onclick="addWater(500)">500 ml</button>
+              <button class="water-btn" onclick="addWater(750)">750 ml</button>
+              <button class="water-btn" onclick="addWater(1000)">1 Litre</button>
+            </div>
+            <div class="water-total">Today: <span id="waterTotal">2100</span> ml / 3000 ml</div>
+            <div class="mini-bar-wrap" style="height:12px;margin-top:12px">
+              <div class="mini-bar" id="waterBar"
+                style="width:70%;background:linear-gradient(90deg,var(--blue),var(--teal))"></div>
+            </div>
+          </div>
+        </div>
+        <div class="log-content" id="log-exercise">
+          <div class="card">
+            <div class="card-label">Log Exercise</div>
+            <label class="field-label">Type</label>
+            <div class="chip-group"><button class="chip active" onclick="selectChipGroup(this)">Running</button><button
+                class="chip" onclick="selectChipGroup(this)">Weights</button><button class="chip"
+                onclick="selectChipGroup(this)">Yoga</button><button class="chip"
+                onclick="selectChipGroup(this)">Swimming</button><button class="chip"
+                onclick="selectChipGroup(this)">Cycling</button></div>
+            <div class="field-row">
+              <div><label class="field-label">Duration (min)</label><input type="number" class="field-input"
+                  placeholder="45"></div>
+              <div><label class="field-label">Calories Burned</label><input type="number" class="field-input"
+                  placeholder="320"></div>
+            </div>
+            <button class="btn-primary" onclick="logEntry('exercise')">Log Exercise ✦</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ AI CHAT ═══ -->
+      <div id="page-aichat" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">AI Nutritionist</div>
+            <div class="page-sub">Your personal health AI assistant</div>
+          </div>
+        </div>
+        <div class="card chat-card">
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg">
+              <div class="msg-avatar ai-avatar">✦</div>
+              <div>
+                <div class="msg-bubble ai-bubble">Hello! I'm your AI nutritionist. I can help analyze your diet, suggest
+                  meal plans, and answer health questions. You can also upload a food photo for instant analysis! 📸
+                </div>
+                <div class="mood-tag">◈ AI · Ready</div>
+              </div>
+            </div>
+            <div class="msg" id="typingMsg" style="display:none">
+              <div class="msg-avatar ai-avatar">✦</div>
+              <div>
+                <div class="typing-indicator">
+                  <div class="typing-dot"></div>
+                  <div class="typing-dot"></div>
+                  <div class="typing-dot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <label class="upload-btn" for="foodUpload" title="Upload food photo">📷</label>
+            <input type="file" id="foodUpload" accept="image/*" style="display:none" onchange="previewUpload(event)">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Ask about nutrition, meals, health..."
+              onkeypress="handleChat(event)">
+            <button class="chat-send" onclick="sendChat()">↑</button>
+          </div>
+          <div id="uploadPreview" class="upload-preview" style="display:none"><img id="previewImg"><button
+              onclick="clearUpload()">✕</button></div>
+        </div>
+      </div>
+
+      <!-- ═══ SNACK SCANNER ═══ -->
+      <div id="page-scanner" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Snack Scanner</div>
+            <div class="page-sub">AI-powered nutrition analysis</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-label">Scan Result</div>
+            <div class="scanner-anim" id="scannerAnim">
+              <div class="scanner-box">
+                <div class="scanner-line"></div>
+                <div class="scanner-label">🍫 Dark Chocolate Bar</div>
+              </div>
+            </div>
+            <div class="scan-grade"><span class="grade-badge grade-B">B+</span> Health Grade</div>
+            <button class="btn-primary" onclick="runScan()">Scan New Item ✦</button>
+          </div>
+          <div class="card">
+            <div class="card-label">Nutrient Breakdown</div>
+            <table class="nutrient-table">
+              <tr>
+                <td>Calories</td>
+                <td class="nt-val">230 kcal</td>
+                <td>
+                  <div class="nt-bar">
+                    <div style="width:46%;background:var(--violet)"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Sugar</td>
+                <td class="nt-val">18g</td>
+                <td>
+                  <div class="nt-bar">
+                    <div style="width:60%;background:#f59e0b"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Fat</td>
+                <td class="nt-val">14g</td>
+                <td>
+                  <div class="nt-bar">
+                    <div style="width:52%;background:var(--blue)"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Protein</td>
+                <td class="nt-val">4g</td>
+                <td>
+                  <div class="nt-bar">
+                    <div style="width:16%;background:var(--teal)"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Carbs</td>
+                <td class="nt-val">26g</td>
+                <td>
+                  <div class="nt-bar">
+                    <div style="width:42%;background:#6366f1"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Fiber</td>
+                <td class="nt-val">3g</td>
+                <td>
+                  <div class="nt-bar">
+                    <div style="width:15%;background:#34d399"></div>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ DISEASE RISK ═══ -->
+      <div id="page-risk" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Disease Risk Analytics</div>
+            <div class="page-sub">AI-predicted health risk assessment</div>
+          </div>
+        </div>
+        <div class="risk-grid">
+          <div class="risk-item">
+            <div class="risk-info"><span class="risk-name">Type 2 Diabetes</span><span
+                class="risk-pct risk-low">12%</span></div>
+            <div class="risk-bar-bg">
+              <div class="risk-bar" style="width:12%;background:var(--teal)"></div>
+            </div>
+            <div class="risk-detail">Low risk — maintaining healthy BMI and active lifestyle</div>
+          </div>
+          <div class="risk-item">
+            <div class="risk-info"><span class="risk-name">Cardiovascular Disease</span><span
+                class="risk-pct risk-low">18%</span></div>
+            <div class="risk-bar-bg">
+              <div class="risk-bar" style="width:18%;background:var(--teal)"></div>
+            </div>
+            <div class="risk-detail">Low risk — good cholesterol levels and regular exercise</div>
+          </div>
+          <div class="risk-item">
+            <div class="risk-info"><span class="risk-name">Hypertension</span><span class="risk-pct risk-mod">38%</span>
+            </div>
+            <div class="risk-bar-bg">
+              <div class="risk-bar" style="width:38%;background:#f59e0b"></div>
+            </div>
+            <div class="risk-detail">Moderate — family history detected, monitor sodium intake</div>
+          </div>
+          <div class="risk-item">
+            <div class="risk-info"><span class="risk-name">Obesity Risk</span><span class="risk-pct risk-low">8%</span>
+            </div>
+            <div class="risk-bar-bg">
+              <div class="risk-bar" style="width:8%;background:var(--teal)"></div>
+            </div>
+            <div class="risk-detail">Very low — current BMI 22.4 is within normal range</div>
+          </div>
+          <div class="risk-item">
+            <div class="risk-info"><span class="risk-name">Sleep Apnea</span><span class="risk-pct risk-mod">42%</span>
+            </div>
+            <div class="risk-bar-bg">
+              <div class="risk-bar" style="width:42%;background:#f59e0b"></div>
+            </div>
+            <div class="risk-detail">Moderate — irregular sleep patterns detected over 2 weeks</div>
+          </div>
+          <div class="risk-item">
+            <div class="risk-info"><span class="risk-name">Vitamin D Deficiency</span><span
+                class="risk-pct risk-high">65%</span></div>
+            <div class="risk-bar-bg">
+              <div class="risk-bar" style="width:65%;background:#ef4444"></div>
+            </div>
+            <div class="risk-detail">High risk — low sunlight exposure and insufficient dietary intake</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLEEP DEBT ═══ -->
+      <div id="page-sleep" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Sleep Debt Tracker</div>
+            <div class="page-sub">Monitor your sleep deficit and recovery</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card card-glow">
+            <div class="card-label">Sleep Debt</div>
+            <div class="sleep-gauge-wrap">
+              <svg viewBox="0 0 200 120" class="sleep-gauge">
+                <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14"
+                  stroke-linecap="round" />
+                <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#sleepGrad)" stroke-width="14"
+                  stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="100" class="sleep-gauge-fill" />
+                <defs>
+                  <linearGradient id="sleepGrad">
+                    <stop offset="0%" stop-color="#2dd4bf" />
+                    <stop offset="100%" stop-color="#8b5cf6" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="sleep-debt-val">-2.5h</div>
+            </div>
+            <div style="text-align:center;color:var(--muted);font-size:14px;margin-top:8px">Weekly sleep deficit</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Weekly Breakdown</div>
+            <div class="sleep-week">
+              <div class="sleep-day"><span>Mon</span>
+                <div class="sleep-bar-v">
+                  <div style="height:85%"></div>
+                </div><span class="sleep-hrs">7.5h</span>
+              </div>
+              <div class="sleep-day"><span>Tue</span>
+                <div class="sleep-bar-v">
+                  <div style="height:70%"></div>
+                </div><span class="sleep-hrs">6.2h</span>
+              </div>
+              <div class="sleep-day"><span>Wed</span>
+                <div class="sleep-bar-v">
+                  <div style="height:90%"></div>
+                </div><span class="sleep-hrs">8.0h</span>
+              </div>
+              <div class="sleep-day"><span>Thu</span>
+                <div class="sleep-bar-v">
+                  <div style="height:65%"></div>
+                </div><span class="sleep-hrs">5.8h</span>
+              </div>
+              <div class="sleep-day"><span>Fri</span>
+                <div class="sleep-bar-v">
+                  <div style="height:75%"></div>
+                </div><span class="sleep-hrs">6.7h</span>
+              </div>
+              <div class="sleep-day"><span>Sat</span>
+                <div class="sleep-bar-v">
+                  <div style="height:95%"></div>
+                </div><span class="sleep-hrs">8.5h</span>
+              </div>
+              <div class="sleep-day"><span>Sun</span>
+                <div class="sleep-bar-v">
+                  <div style="height:88%"></div>
+                </div><span class="sleep-hrs">7.8h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <div class="card-label">✦ AI Recommendations</div>
+          <div class="rec-list">
+            <div class="rec-item"><span class="rec-icon">🌙</span>
+              <div><strong>Wind down by 10:15 PM</strong>
+                <p>Your chronotype suggests an optimal sleep window of 10:15 PM – 6:30 AM</p>
+              </div>
+            </div>
+            <div class="rec-item"><span class="rec-icon">📵</span>
+              <div><strong>Blue light filter at 9 PM</strong>
+                <p>Reduce screen time 1 hour before bed to improve melatonin production</p>
+              </div>
+            </div>
+            <div class="rec-item"><span class="rec-icon">🧊</span>
+              <div><strong>Cool room to 18°C</strong>
+                <p>Optimal temperature for deep sleep based on your data patterns</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SMARTWATCH ═══ -->
+      <div id="page-watch" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Smartwatch Integration</div>
+            <div class="page-sub">Connect your devices for real-time health sync</div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="watch-device connected">
+            <div class="wd-icon">⌚</div>
+            <div class="wd-name">Apple Watch</div>
+            <div class="wd-status connected">● Connected</div><button class="btn-sm btn-connected">Synced</button>
+          </div>
+          <div class="watch-device">
+            <div class="wd-icon">⌚</div>
+            <div class="wd-name">Samsung Galaxy</div>
+            <div class="wd-status">Not connected</div><button class="btn-sm"
+              onclick="connectDevice(this)">Connect</button>
+          </div>
+          <div class="watch-device connected">
+            <div class="wd-icon">⌚</div>
+            <div class="wd-name">Fitbit</div>
+            <div class="wd-status connected">● Connected</div><button class="btn-sm btn-connected">Synced</button>
+          </div>
+          <div class="watch-device">
+            <div class="wd-icon">⌚</div>
+            <div class="wd-name">Garmin</div>
+            <div class="wd-status">Not connected</div><button class="btn-sm"
+              onclick="connectDevice(this)">Connect</button>
+          </div>
+          <div class="watch-device">
+            <div class="wd-icon">⌚</div>
+            <div class="wd-name">Whoop</div>
+            <div class="wd-status">Not connected</div><button class="btn-sm"
+              onclick="connectDevice(this)">Connect</button>
+          </div>
+          <div class="watch-device">
+            <div class="wd-icon">💍</div>
+            <div class="wd-name">Oura Ring</div>
+            <div class="wd-status">Not connected</div><button class="btn-sm"
+              onclick="connectDevice(this)">Connect</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:24px">
+          <div class="card-label">Live Metrics</div>
+          <div class="grid-3">
+            <div class="live-metric">
+              <div class="lm-icon" style="color:#ef4444">❤</div>
+              <div class="lm-val">72 <span>bpm</span></div>
+              <div class="lm-label">Heart Rate</div>
+            </div>
+            <div class="live-metric">
+              <div class="lm-icon" style="color:var(--teal)">🫁</div>
+              <div class="lm-val">98<span>%</span></div>
+              <div class="lm-label">SpO2</div>
+            </div>
+            <div class="live-metric">
+              <div class="lm-icon" style="color:var(--violet)">🔥</div>
+              <div class="lm-val">1,240<span>kcal</span></div>
+              <div class="lm-label">Active Calories</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ MONTHLY SCORES ═══ -->
+      <div id="page-monthly" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Monthly Health Scores</div>
+            <div class="page-sub">12-month performance overview</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="monthly-chart" id="monthlyChart"></div>
+        </div>
+      </div>
+
+      <!-- ═══ LIFE PREDICTION ═══ -->
+      <div id="page-predict" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Life Prediction Panel</div>
+            <div class="page-sub">AI projections based on current habits</div>
+          </div>
+        </div>
+        <div class="predict-banner">
+          <div class="predict-icon">🔮</div>
+          <div>
+            <div class="predict-title">If you continue like this…</div>
+            <div class="predict-sub">Based on 90 days of behavioral data</div>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:24px">
+          <div class="card predict-card">
+            <div class="card-label">Weight Prediction</div>
+            <div class="predict-timeline">
+              <div class="pt-item"><span>30 days</span><strong>71.2 kg</strong><em class="trend-up">↓ 0.8 kg</em></div>
+              <div class="pt-item"><span>60 days</span><strong>70.0 kg</strong><em class="trend-up">↓ 2.0 kg</em></div>
+              <div class="pt-item"><span>90 days</span><strong>69.1 kg</strong><em class="trend-up">↓ 2.9 kg</em></div>
+            </div>
+          </div>
+          <div class="card predict-card">
+            <div class="card-label">Risk Trajectory</div>
+            <div class="predict-timeline">
+              <div class="pt-item"><span>Diabetes</span><strong>12% → 9%</strong><em class="trend-up">↓ Improving</em>
+              </div>
+              <div class="pt-item"><span>Heart</span><strong>18% → 15%</strong><em class="trend-up">↓ Improving</em>
+              </div>
+              <div class="pt-item"><span>Hypertension</span><strong>38% → 32%</strong><em class="trend-up">↓
+                  Improving</em></div>
+            </div>
+          </div>
+          <div class="card predict-card">
+            <div class="card-label">Fitness Score</div>
+            <div class="predict-timeline">
+              <div class="pt-item"><span>30 days</span><strong>Score: 82</strong><em class="trend-up">↑ +4</em></div>
+              <div class="pt-item"><span>60 days</span><strong>Score: 87</strong><em class="trend-up">↑ +9</em></div>
+              <div class="pt-item"><span>90 days</span><strong>Score: 91</strong><em class="trend-up">↑ +13</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ HOSTEL MODE ═══ -->
+      <div id="page-hostel" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Hostel Mode 🎓</div>
+            <div class="page-sub">Budget-friendly nutrition for students</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-label">Budget Meals</div>
+            <div class="meal-list">
+              <div class="meal-item">
+                <div class="meal-top"><span class="meal-name">Oats + Banana + Peanut Butter</span><span
+                    class="meal-price">₹45</span></div>
+                <div class="macro-chips"><span class="mc" style="background:rgba(99,102,241,.15);color:#818cf8">Carbs
+                    42g</span><span class="mc" style="background:rgba(45,212,191,.15);color:#2dd4bf">Protein
+                    12g</span><span class="mc" style="background:rgba(139,92,246,.15);color:#a78bfa">Fat 14g</span>
+                </div>
+                <div class="meal-cal">380 kcal</div>
+              </div>
+              <div class="meal-item">
+                <div class="meal-top"><span class="meal-name">Egg Bhurji + 2 Rotis</span><span
+                    class="meal-price">₹55</span></div>
+                <div class="macro-chips"><span class="mc" style="background:rgba(99,102,241,.15);color:#818cf8">Carbs
+                    38g</span><span class="mc" style="background:rgba(45,212,191,.15);color:#2dd4bf">Protein
+                    22g</span><span class="mc" style="background:rgba(139,92,246,.15);color:#a78bfa">Fat 16g</span>
+                </div>
+                <div class="meal-cal">420 kcal</div>
+              </div>
+              <div class="meal-item">
+                <div class="meal-top"><span class="meal-name">Dal Rice + Curd</span><span class="meal-price">₹40</span>
+                </div>
+                <div class="macro-chips"><span class="mc" style="background:rgba(99,102,241,.15);color:#818cf8">Carbs
+                    55g</span><span class="mc" style="background:rgba(45,212,191,.15);color:#2dd4bf">Protein
+                    18g</span><span class="mc" style="background:rgba(139,92,246,.15);color:#a78bfa">Fat 8g</span></div>
+                <div class="meal-cal">360 kcal</div>
+              </div>
+              <div class="meal-item">
+                <div class="meal-top"><span class="meal-name">Paneer Sandwich + Milk</span><span
+                    class="meal-price">₹65</span></div>
+                <div class="macro-chips"><span class="mc" style="background:rgba(99,102,241,.15);color:#818cf8">Carbs
+                    30g</span><span class="mc" style="background:rgba(45,212,191,.15);color:#2dd4bf">Protein
+                    24g</span><span class="mc" style="background:rgba(139,92,246,.15);color:#a78bfa">Fat 18g</span>
+                </div>
+                <div class="meal-cal">450 kcal</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">Student Nutrition Tips</div>
+            <div class="tip-list">
+              <div class="tip-item"><span class="tip-icon">🥚</span>
+                <div><strong>Protein on a budget</strong>
+                  <p>Eggs, dal, soy chunks, and curd are your best friends. Aim for 1g/kg body weight daily.</p>
+                </div>
+              </div>
+              <div class="tip-item"><span class="tip-icon">💧</span>
+                <div><strong>Hydrate before exams</strong>
+                  <p>Dehydration drops cognitive function by 25%. Keep a 1L bottle at your desk.</p>
+                </div>
+              </div>
+              <div class="tip-item"><span class="tip-icon">🍌</span>
+                <div><strong>Smart snacking</strong>
+                  <p>Replace chips with bananas, roasted chana, or mixed nuts for sustained energy.</p>
+                </div>
+              </div>
+              <div class="tip-item"><span class="tip-icon">⏰</span>
+                <div><strong>Don't skip breakfast</strong>
+                  <p>A simple oats+banana bowl takes 5 minutes and fuels 3 hours of focus.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PROFILE ═══ -->
+      <div id="page-profile" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Profile & Settings</div>
+            <div class="page-sub">Personalization · Integrations · Privacy</div>
+          </div>
+        </div>
+        <div class="profile-hero">
+          <div class="avatar-big">🧬</div>
+          <div>
+            <div class="profile-name">Alex Morgan</div>
+            <div class="profile-email">alex@vital.health · Fitness Enthusiast</div>
+            <div class="plan-badge">⚡ Pro Plan</div>
+          </div>
+          <div style="margin-left:auto;text-align:right">
+            <div style="font-size:12px;color:var(--muted)">Member since</div>
+            <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:600">Jan 2025</div>
+            <div style="font-size:12px;color:var(--teal);margin-top:4px">↑ 28% health improvement</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-label">Edit Profile</div>
+            <label class="field-label">Name</label><input class="field-input" value="Alex Morgan">
+            <div class="field-row">
+              <div><label class="field-label">Age</label><input type="number" class="field-input" value="28"></div>
+              <div><label class="field-label">Gender</label><select class="field-input">
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select></div>
+            </div>
+            <div class="field-row">
+              <div><label class="field-label">Height (cm)</label><input type="number" class="field-input" value="175">
+              </div>
+              <div><label class="field-label">Weight (kg)</label><input type="number" class="field-input" value="72">
+              </div>
+            </div>
+            <button class="btn-primary">Save Changes ✦</button>
+          </div>
+          <div class="card">
+            <div class="card-label">Health Summary</div>
+            <div class="summary-grid">
+              <div class="summary-item">
+                <div class="si-label">BMI</div>
+                <div class="si-val">22.4</div>
+              </div>
+              <div class="summary-item">
+                <div class="si-label">Body Fat</div>
+                <div class="si-val">18%</div>
+              </div>
+              <div class="summary-item">
+                <div class="si-label">Avg Sleep</div>
+                <div class="si-val">7.2h</div>
+              </div>
+              <div class="summary-item">
+                <div class="si-label">Avg Steps</div>
+                <div class="si-val">8.4k</div>
+              </div>
+              <div class="summary-item">
+                <div class="si-label">Score</div>
+                <div class="si-val">78</div>
+              </div>
+              <div class="summary-item">
+                <div class="si-label">Streak</div>
+                <div class="si-val">14d</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card"
+          style="margin-top:20px;background:linear-gradient(135deg,rgba(0,198,255,0.04),rgba(168,85,247,0.04));border-color:rgba(168,85,247,0.15)">
+          <div class="card-label">🔒 Security & Privacy</div>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:12px">
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--teal)">🔒 End-to-end
+              encrypted</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--teal)">🏥 HIPAA compliant
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--teal)">🫵 User-owned data
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--teal)">👁 Biometric auth
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
