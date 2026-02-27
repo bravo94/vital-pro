@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from routes.auth import router as auth_router
 from routes.health import router as health_router
 
+
 app = FastAPI(
     title="Vital Health Intelligence OS",
     description="AI-powered preventive health intelligence API",

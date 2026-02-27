@@ -9,11 +9,13 @@ function showAuth(type) {
     document.getElementById('auth-signup').style.display = type === 'signup' ? 'flex' : 'none';
 }
 
+
 function doLogin() {
     document.getElementById('auth-login').style.display = 'none';
     document.getElementById('auth-signup').style.display = 'none';
     document.getElementById('app-shell').style.display = 'flex';
     initDashboard();
+
 }
 
 // ══════ SIGNUP STEPS ══════
