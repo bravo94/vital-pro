@@ -40,3 +40,16 @@ def root():
         "status": "running",
         "version": "1.0.0",
     }
+from pydantic import BaseModel
+
+class User(BaseModel):
+    email: str
+    password: str
+
+
+@app.post("/signup")
+def signup(user: User):
+    return {
+        "message": "User received",
+        "email": user.email
+}
